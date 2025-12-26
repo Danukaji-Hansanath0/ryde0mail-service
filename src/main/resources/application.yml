@@ -1,0 +1,68 @@
+server:
+  port: ${MAIL_SERVER_PORT:8084}
+
+spring:
+  application:
+    name: ${SPRING_MAIL_APPLICATION_NAME:mail-service}
+
+  mail:
+    host: ${MAIL_HOST:51.75.119.133}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    protocol: ${MAIL_PROTOCOL:smtp}
+    default-encoding: ${MAIL_DEFAULT_ENCODING:UTF-8}
+    test-connection: ${MAIL_TEST_CONNECTION:false}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:false}        # \-> disable SMTP auth for dev
+          starttls:
+            enable: ${MAIL_STARTTLS_ENABLE:false}
+            required: ${MAIL_STARTTLS_REQUIRED:false}
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/maildb}
+    username: ${SPRING_DATASOURCE_USERNAME:mailservice}
+    password: ${SPRING_DATASOURCE_PASSWORD:mailervice123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: ${SPRING_JPA_FORMAT_SQL:true}
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+
+  liquibase:
+    enabled: ${SPRING_LIQUIBASE_ENABLED:false}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${RD_AUTH_ISSUER_URI:https://keycloak.orysone.com/realms/user-authentication-realm}
+
+management:
+  health:
+    mail:
+      enabled: false
+    db:
+      enabled: true
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    tryItOutEnabled: true
+    filter: true
+  show-actuator: false
+

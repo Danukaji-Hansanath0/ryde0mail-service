@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+</head>
+<body>
+    <h1>Booking Confirmed!</h1>
+    <h2>Thank you, <span th:text="${customerName}">Customer</span>!</h2>
+    <p>Your ride has been successfully booked. Here are your booking details:</p>
+    <ul>
+        <li><strong>Booking ID:</strong> <span th:text="${bookingId}">BK-001</span></li>
+        <li><strong>Pickup Location:</strong> <span th:text="${pickupLocation}">Location</span></li>
+        <li><strong>Dropoff Location:</strong> <span th:text="${dropoffLocation}">Location</span></li>
+        <li><strong>Pickup Time:</strong> <span th:text="${pickupTime}">Time</span></li>
+        <li><strong>Vehicle Type:</strong> <span th:text="${vehicleType}">Vehicle</span></li>
+        <li th:if="${driverName}"><strong>Driver:</strong> <span th:text="${driverName}">Driver</span></li>
+        <li><strong>Estimated Fare:</strong> <span th:text="${estimatedFare}">$0.00</span></li>
+    </ul>
+    <p>You'll receive a notification when your driver is on the way.</p>
+    <p>&copy; 2025 Ride. All rights reserved.</p>
+</body>
+</html>
