@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/")
+@RequestMapping("/api/v1/mail")
 @AllArgsConstructor
 public class MailController {
     private final MailService mailService;
-    @PostMapping("mail/send-mail")
+    @PostMapping("/send-mail")
     public ResponseEntity<EmailResult> sendMail(@RequestBody EmailRequest request) {
         return  ResponseEntity.ok(mailService.sendEmail(request));
     }

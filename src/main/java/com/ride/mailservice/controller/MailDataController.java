@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/mail-data")
+@RequestMapping("/api/v1/mail/mail-data")
 @RequiredArgsConstructor
 public class MailDataController {
 
@@ -153,4 +153,3 @@ public class MailDataController {
         return ResponseEntity.ok(response);
     }
 }
-
